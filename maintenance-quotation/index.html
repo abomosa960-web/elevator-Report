@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>عروض الصيانة</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="تجهيز عروض أسعار الصيانة">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1810);--ink:light-dark(#2b2214,#f6efdf);--soft:light-dark(#f7f0df,#2c2518);--gold:light-dark(#80601f,#dcb868);--on:light-dark(#fff,#1d1810);--line:light-dark(#d9c79c,#57482b);--bad:light-dark(#a3231b,#ff9d92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:auto;padding:24px 16px 48px}
+h1{font-size:32px;line-height:1.2;font-weight:800;margin:0 0 16px}
+button,input{font:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.drop{display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;min-height:250px;padding:24px;border-radius:20px;background:var(--gold);color:var(--on);cursor:pointer}
+.drop.over{outline:4px dashed var(--on);outline-offset:-14px}
+.drop:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.drop svg{width:84px}.drop b{font-size:24px;font-weight:800;line-height:1.3}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.card{margin-top:20px;padding:18px;border-radius:20px;background:var(--soft)}
+.card label{display:block;font-weight:600;margin-bottom:12px}
+.card input{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:17px}
+.card .cut{display:flex;align-items:center;gap:10px;min-height:44px}.card .cut[hidden]{display:none}.card .cut input{width:24px;height:24px;min-height:0;margin:0;flex:none;accent-color:var(--gold)}
+.name{font-weight:800;font-size:18px;overflow-wrap:anywhere;margin:0 0 14px}
+.save{width:100%;min-height:54px;border:0;border-radius:12px;background:var(--gold);color:var(--on);font-weight:800;font-size:18px;cursor:pointer}
+.save:disabled{opacity:.6}
+.msg{margin:10px 0 0;min-height:1.6em}.bad{color:var(--bad);font-weight:600}
+.pages{display:flex;gap:10px;overflow-x:auto;margin-top:12px;padding-bottom:6px}
+.pg,.stage{position:relative;border:1px solid var(--line);background:#fff;overflow:hidden}.pg{flex:none;width:150px}
+.pg canvas,.stage canvas{display:block;width:100%;height:auto}
+.st{position:absolute;transform:translate(-50%,-50%);height:auto;pointer-events:none}
+.hf{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center;margin-bottom:12px}.hf[hidden]{display:none}.hf .cut{flex:1 1 130px;margin:0}.hf select{flex:2 1 180px;width:auto;margin:0}
+.extras{margin:4px 0 16px;border:1px solid var(--gold);border-radius:14px;background:var(--bg)}
+.extras summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;cursor:pointer;font-weight:800;font-size:17px;list-style:none}
+.extras summary::-webkit-details-marker{display:none}.extras summary svg{flex:none;width:28px;color:var(--gold)}
+.extras summary small{margin-inline-start:auto;font-size:14px;font-weight:400;text-align:end}
+.extras .in{padding:4px 14px 14px}.part{padding:6px 0;border-top:1px solid var(--line)}.part .cut{margin:0}.part .tools{padding:8px 0}
+.hf{margin:0}.card select[hidden]{display:none}.live .row>span{flex:0 0 48px}.live .size{flex:1 1 60px}.promos{display:grid;gap:8px;margin:0;padding:0;list-style:none}.promos li{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.promos span{flex:1 1 110px;overflow-wrap:anywhere}
+.tools{display:grid;gap:14px}.tools[hidden]{display:none}
+.stage{max-width:460px;width:100%;margin:auto}
+.stage .st{pointer-events:auto;touch-action:none;cursor:grab;outline:2px dashed #80601f;outline-offset:3px}
+.stage .st:active{cursor:grabbing}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row>span{flex:1 1 70px;font-weight:600}
+.b{min-width:48px;min-height:48px;padding:6px 14px;border:1px solid var(--gold);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
+.b svg{display:block;width:22px;margin:auto}
+.card select{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.card .size{flex:1 1 120px;width:auto;margin:0;padding:0;border:0;background:none;accent-color:var(--gold)}
+.tools label{margin:0}
+</style></head><body><main>
+<h1>عروض الصيانة</h1>
+<label class="drop" id="drop"><input type="file" id="files" accept="application/pdf,.pdf" multiple>
+<svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 8h30l16 16v52H20z"/><path d="M50 8v16h16M43 62V38M32 48l11-11 11 11"/></svg>
+<b>اختار عرض السعر</b><span>الاسم يتغير وصفحة الدعاية تتضاف في الآخر لوحدها. تقدر تختار أكتر من ملف.</span></label>
+<div id="list"></div>
+<input type="file" id="promofile" accept="application/pdf,.pdf,image/*" hidden aria-label="صفحة الدعاية">
+</main>
+<script src="lib/pdf-lib.min.js"></script>
+<script src="lib/pdf.min.js"></script>
+<script src="lib/pdf.worker.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+const AR=/[\u0590-\u08ff\ufb50-\ufeff]/;
+// hands the finished file to the browser's own download
+function download(filename,blob){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+// ---- promo pages: promo.pdf by default; pages changed or added here are kept on this device ----
+let original,promos=[{own:true}],promoTurn=0; // each entry is {own:true} or {name,bytes}
+const getOriginal=()=>original??=fetch('promo.pdf').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).catch(()=>{original=null;throw Error('ورقة الدعاية ما اتحملتش. افتح الصفحة تاني وجرب.')});
+const promoBytes=()=>Promise.all(promos.map(p=>p.own?getOriginal():p.bytes));
+const box=(mode,f)=>new Promise((ok,no)=>{const o=indexedDB.open('maintenance-quotation',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('kv',mode),q=f(t.objectStore('kv'));t.oncomplete=()=>{ok(q.result);o.result.close()};t.onerror=t.onabort=()=>no(t.error)}});
+const promoReady=(async()=>{try{const p=await box('readonly',k=>k.get('promos'));if(Array.isArray(p)&&p.length)promos=p}catch{}})();
+async function readPromo(f){
+  if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){const bytes=await f.arrayBuffer();await PDFLib.PDFDocument.load(bytes);return{name:f.name,bytes}}
+  const u=URL.createObjectURL(f);let i;try{i=await load(u)}finally{URL.revokeObjectURL(u)}
+  const k=Math.min(1,2000/Math.max(i.width,i.height)),c=canvas(i.width*k,i.height*k),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);
+  const d=await PDFLib.PDFDocument.create(),p=d.addPage([612,792]),m=await d.embedJpg(c.toDataURL('image/jpeg',.92)),z=m.scaleToFit(612,792);
+  p.drawImage(m,{x:(612-z.width)/2,y:(792-z.height)/2,width:z.width,height:z.height});
+  return{name:f.name,bytes:(await d.save()).slice().buffer};
+}
+async function setPromos(list,say){
+  promos=list;promoTurn++;
+  try{await box('readwrite',k=>list.length===1&&list[0].own?k.delete('promos'):k.put(list,'promos'));say('اتحفظت على الجهاز ده.')}catch{say('التغيير شغال دلوقتي، بس ما اتحفظش على الجهاز.',true)}
+  for(const f of cards)f();for(const f of rebuilds)f();
+}
+
+// Every glyph on the page with its position. The PDF stores Arabic in visual order.
+async function glyphs(page){
+  const O=pdfjsLib.OPS,mul=pdfjsLib.Util.transform,ops=await page.getOperatorList(),out=[],stack=[];
+  let ctm=[1,0,0,1,0,0],tm=ctm,line=ctm,size=1,cs=0,ws=0,hs=1,lead=0,comp=false;
+  ops.fnArray.forEach((f,i)=>{const a=ops.argsArray[i];
+    if(f===O.save)stack.push([ctm,size,cs,ws,hs,lead,comp]);
+    else if(f===O.restore){if(stack.length)[ctm,size,cs,ws,hs,lead,comp]=stack.pop()}
+    else if(f===O.transform)ctm=mul(ctm,a);
+    else if(f===O.beginText)tm=line=[1,0,0,1,0,0];
+    else if(f===O.setTextMatrix)tm=line=Array.from(a.length===1?a[0]:a);
+    else if(f===O.moveText)tm=line=mul(line,[1,0,0,1,a[0],a[1]]);
+    else if(f===O.setLeading)lead=a[0];
+    else if(f===O.setLeadingMoveText){lead=-a[1];tm=line=mul(line,[1,0,0,1,a[0],a[1]])}
+    else if(f===O.nextLine)tm=line=mul(line,[1,0,0,1,0,lead]);
+    else if(f===O.setFont){size=a[1];try{comp=!!page.commonObjs.get(a[0]).composite}catch{comp=false}}
+    else if(f===O.setCharSpacing)cs=a[0];
+    else if(f===O.setWordSpacing)ws=a[0];
+    else if(f===O.setHScale)hs=a[0]/100;
+    else if(f===O.showText)for(const g of a[0]){
+      let w;
+      if(typeof g==='number')w=-g*size/1000;
+      else{
+        w=g.width*size/1000+cs+(g.isSpace?ws:0);
+        const m=mul(ctm,tm),u=g.unicode||'';
+        // in a composite font, a glyph with no letter of its own comes back as its raw code: skip it
+        if(u&&u.charCodeAt(0)>31&&!(comp&&u.length===1&&u.charCodeAt(0)===g.originalCharCode))out.push({u,x:m[4],y:m[5],n:out.length});
+      }
+      tm=mul(tm,[1,0,0,1,w*hs,0]);
+    }
+  });
+  return out;
+}
+function lines(gs){
+  const rows=[];
+  for(const g of gs){let r=rows.find(r=>Math.abs(r.y-g.y)<3);if(!r)rows.push(r={y:g.y,g:[]});r.g.push(g)}
+  rows.sort((a,b)=>b.y-a.y);
+  for(const r of rows)r.g.sort((a,b)=>a.x-b.x||a.n-b.n);
+  return rows;
+}
+// visual order -> reading order
+function logical(g){
+  const t=g.map(c=>c.u);
+  if(!t.some(c=>AR.test(c)))return t.join('');
+  t.reverse();
+  const flip={'(':')',')':'(','[':']',']':'['};
+  let s='',run=[];
+  const L=/[A-Za-z0-9\u0660-\u0669]/;
+  const end=()=>{let k=run.length;while(k&&!L.test(run[k-1]))k--;s+=run.slice(0,k).reverse().join('')+run.slice(k).join('');run=[]};
+  for(const c of t){if(L.test(c)||(run.length&&!AR.test(c)&&!flip[c]))run.push(c);else{end();s+=c}}
+  end();
+  if(s.indexOf(')')>-1&&s.indexOf(')')<s.indexOf('('))s=s.replace(/[()]/g,c=>flip[c]);
+  return s;
+}
+const tidy=s=>s.normalize('NFKC').replace(/\s+/g,' ').trim();
+async function readQuote(page){
+  const W=page.view[2]-page.view[0],rows=lines(await glyphs(page));
+  const left=r=>tidy(r.g.filter(c=>c.x<W*.3).map(c=>c.u).join(''));
+  const mid=r=>tidy(logical(r.g.filter(c=>c.x>W*.3&&c.x<W*.7)));
+  const i=rows.findIndex(r=>/^customer\s*name/i.test(left(r)));
+  let name='';
+  if(i>-1){name=mid(rows[i]);for(let j=i+1;j<rows.length&&!left(rows[j]);j++)name+=' '+mid(rows[j])}
+  const all=rows.map(r=>r.g.map(c=>c.u).join('')).join('\n'),d=all.match(/\d{4}-\d{2}-\d{2}/),o=rows.find(r=>/^offer\s*number/i.test(left(r)));
+  return{name:tidy(name),date:d?d[0]:'',no:o?mid(o):''};
+}
+// date only, from the file's name, else the one printed in the quotation
+function fileDate(n){const m=n.match(/(\d{4})\D(\d{1,2})\D(\d{1,2})(?!\d)/);return m?`${m[1]}-${m[2]}-${m[3]}`:''}
+const clean=s=>tidy(s.replace(/[\\/:*?"<>|\u0000-\u001f\u200e\u200f\u202a-\u202e]/g,' '));
+const tail=(date,no)=>clean([date,no.trim()&&'Quotation '+no].filter(Boolean).join(' '))+'.pdf';
+function outName(name,date,no){return clean('عرض سعر '+name)+' '+tail(date,no)}
+
+// Which pages of a file are already the promo sheet: compares their words with it
+async function words(page){return new Set((await page.getTextContent()).items.map(i=>i.str).join(' ').normalize('NFKC').split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2))}
+async function promoPages(doc){
+  const hits=new Set,seen=[];
+  for(let i=1;i<=doc.numPages;i++)seen.push(await words(await doc.getPage(i)));
+  for(const ad of new Set([await getOriginal(),...await promoBytes()])){
+    const a=await pdfjsLib.getDocument({data:new Uint8Array(ad.slice(0))}).promise;
+    for(let n=1;n<=a.numPages;n++){const ref=await words(await a.getPage(n));if(ref.size<15)continue;seen.forEach((w,i)=>{let k=0;for(const x of ref)if(w.has(x))k++;if(k>ref.size*.6)hits.add(i)})}
+    a.destroy();
+  }
+  return[...hits];
+}
+// True when a page is only the signature sheet: it opens with the signature line, and beyond the
+// fixed bank rows and the program's footer it has at most 3 lines of its own
+const FIXED=/^(account|iban|bank\s*name|commercial\s*registration|vat\s*#|report\s*id|this\s*report\s*is\s*generated|notes[\s.\-]*$)/i;
+async function signOnly(page){
+  const t=lines(await glyphs(page)).map(r=>tidy(r.g.map(c=>c.u).join(''))).filter(Boolean);
+  return /signature/i.test(t[0]||'')&&t.slice(1).filter(x=>!FIXED.test(x)).length<=3;
+}
+// ---- stamp: one picture and one placement, remembered in this browser ----
+// x and y are the stamp's centre and w its width, all as fractions of the page
+const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},got=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const place={x:.26,y:.825,w:.24,where:'first'};
+try{const p=JSON.parse(got('stamp-place'));if(p){for(const k of['x','y','w'])if(p[k]>0&&p[k]<=1)place[k]=p[k];if(['first','last','ends','all','butlast'].includes(p.where))place.where=p.where}}catch{}
+let stamp=null; // {raw,clear,url,ratio}
+const load=src=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=src});
+const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+// ---- the company's fixed parts: header.png, footer.png and the stamp ----
+const kit={header:null,footer:null}; // {img,ratio}
+const NAMES={header:'الهيدر',footer:'الفوتر'};
+const dataUrl=b=>new Promise((ok,no)=>{const f=new FileReader;f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
+const file=async n=>{const r=await fetch(n);if(!r.ok)throw Error(n);return r.blob()};
+const part=async b=>{const img=await dataUrl(b),i=await load(img);return{img,ratio:i.height/i.width}};
+// stamp.enc is locked: its key travels only in the private link (#k=...) and is then remembered on the device
+async function openStamp(){
+  const m=location.hash.match(/k=([\w-]{22})/);if(m)keep('stamp-key',m[1]);
+  const k=m?.[1]||got('stamp-key');if(!k)return;
+  const bytes=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0)),d=new Uint8Array(await(await file('stamp.enc')).arrayBuffer());
+  const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
+  const p=await part(new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12))],{type:'image/png'}));
+  stamp={url:p.img,ratio:p.ratio};
+}
+// first and last row, between two rows, that hold any ink
+function ink(c,from=0,to=c.height){
+  from=Math.max(0,Math.floor(from));to=Math.min(c.height,Math.ceil(to));
+  const w=c.width,p=c.getContext('2d',{willReadFrequently:true}).getImageData(0,from,w,to-from).data;let a=-1,b=-1;
+  for(let y=0;y<to-from;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(p[i+3]>25&&Math.min(p[i],p[i+1],p[i+2])<242){if(a<0)a=y;b=y;break}}
+  return a<0?null:[from+a,from+b+1];
+}
+// only the choice of pages is remembered; adding any of the three is chosen anew for every file
+const hf={header:{where:'all'},footer:{where:'all'}},WHERE=['first','last','ends','all','butlast'];
+try{const p=JSON.parse(got('hf'));for(const n in hf)if(WHERE.includes(p?.[n]?.where))hf[n].where=p[n].where}catch{}
+const rebuilds=new Set();
+const stampReady=Promise.all([loadPart('header'),loadPart('footer'),openStamp().catch(()=>{})]);
+async function loadPart(n){try{kit[n]=await part(await file(n+'.png'))}catch{}}
+stampReady.then(()=>{for(const f of rebuilds)f();for(const f of cards)f()});
+const embed=(pdf,u)=>u.startsWith('data:image/png')?pdf.embedPng(u):pdf.embedJpg(u);
+const pagesFor=(where,n)=>({first:[0],last:[n-1],ends:[0,n-1],all:[...Array(n).keys()],butlast:[...Array(Math.max(1,n-1)).keys()]})[where];
+const OWN=92; // the program's own header fills the top 92 points
+// where each page's content starts and ends, in points from the top
+async function measure(bytes){
+  const doc=await pdfjsLib.getDocument({data:bytes.slice(0)}).promise,out=[];
+  for(let i=1;i<=doc.numPages;i++){
+    const p=await doc.getPage(i),v0=p.getViewport({scale:1}),k=600/v0.width,v=p.getViewport({scale:k}),c=canvas(v.width,v.height);
+    await p.render({canvasContext:c.getContext('2d',{willReadFrequently:true}),viewport:v}).promise;
+    const own=lines(await glyphs(p)).some(r=>v0.height-r.y<OWN&&/al\s*falak\s*elevators/i.test(r.g.map(x=>x.u).join('')));
+    const z=ink(c,own?OWN*k:0)||[v.height/2,v.height/2];
+    out.push({own,top:Math.max(own?OWN:0,z[0]/k-2),end:Math.min(v0.height,z[1]/k+2)});
+  }
+  doc.destroy();return out;
+}
+async function dress(pdf,bytes,info,use){
+  const ps=pdf.getPages(),N=ps.length,white=PDFLib.rgb(1,1,1),pic={};
+  for(const n in hf)if(use[n]&&kit[n])pic[n]=await embed(pdf,kit[n].img);
+  for(let i=0;i<N;i++){
+    const top=pic.header&&pagesFor(hf.header.where,N).includes(i),bot=pic.footer&&pagesFor(hf.footer.where,N).includes(i);
+    if(!top&&!bot)continue;
+    const p=ps[i],{width:W,height:H}=p.getSize(),m=info[i],box=n=>{const h=Math.min(W*kit[n].ratio,150);return{h,w:h/kit[n].ratio}};
+    const h=top&&box('header'),f=bot&&box('footer'),a=h?h.h+6:m.top,b=f?H-f.h-6:Math.max(m.end,H-6),len=m.end-m.top;
+    let k=1,t=m.top;
+    if(m.top<a||m.end>b){k=Math.min(1,(b-a)/len);t=m.top<a?a:Math.max(a,b-len*k)}
+    if(k<1||t!==m.top){
+      const tx=W*(1-k)/2,ty=H-t-(H-m.top)*k;
+      p.scaleContent(k,k);p.translateContent(tx,ty);
+      p.contentStream=p.contentStreamRef=undefined; // what is drawn next must not move with the old content
+      const an=p.node.Annots();
+      if(an)for(let j=0;j<an.size();j++){const d=an.lookup(j,PDFLib.PDFDict);for(const key of['Rect','QuadPoints']){const v=d.lookup(PDFLib.PDFName.of(key));if(v instanceof PDFLib.PDFArray)d.set(PDFLib.PDFName.of(key),pdf.context.obj(v.asArray().map((x,q)=>pdf.context.lookup(x,PDFLib.PDFNumber).asNumber()*k+(q%2?ty:tx))))}}
+      if(m.own&&!h){ // the program's own header stays at its exact size and place
+        const src=(await PDFLib.PDFDocument.load(bytes)).getPages()[i],strip=await pdf.embedPage(src,{left:0,right:W,bottom:H-OWN,top:H});
+        p.drawRectangle({x:0,y:H-t+.5,width:W,height:t-.5,color:white});p.drawPage(strip,{x:0,y:H-OWN,width:W,height:OWN});
+      }
+    }
+    if(h){p.drawRectangle({x:0,y:H-t+.5,width:W,height:t-.5,color:white});p.drawImage(pic.header,{x:(W-h.w)/2,y:H-h.h,width:h.w,height:h.h})}
+    if(f){p.drawRectangle({x:0,y:0,width:W,height:f.h,color:white});p.drawImage(pic.footer,{x:(W-f.w)/2,y:0,width:f.w,height:f.h})}
+  }
+}
+const chosen=n=>({first:[0],last:[n-1],ends:n>1?[0,n-1]:[0],all:[...Array(n).keys()],butlast:[...Array(Math.max(1,n-1)).keys()]})[place.where];
+// keeps the stamp inside a page whose height/width is hw
+function fit(hw){
+  place.w=Math.min(.8,Math.max(.06,place.w));
+  if(stamp)place.w=Math.min(place.w,.95*hw/stamp.ratio);
+  const a=place.w/2,b=stamp?place.w*stamp.ratio/hw/2:0;
+  place.x=Math.min(1-a,Math.max(a,place.x));place.y=Math.min(1-b,Math.max(b,place.y));
+}
+const cards=new Set();
+const moved=()=>{for(const f of cards)f();keep('stamp-place',JSON.stringify(place))};
+const put=i=>{if(i.getAttribute('src')!==stamp.url)i.src=stamp.url;i.style.left=place.x*100+'%';i.style.top=place.y*100+'%';i.style.width=place.w*100+'%'};
+async function press(pdf){
+  if(!stamp)return;
+  const img=await pdf.embedPng(stamp.url),ps=pdf.getPages();
+  for(const i of chosen(ps.length)){
+    const b=ps[i].getCropBox(),w=place.w*b.width,h=w*stamp.ratio;
+    ps[i].drawImage(img,{x:b.x+place.x*b.width-w/2,y:b.y+b.height*(1-place.y)-h/2,width:w,height:h});
+  }
+}
+const ARROWS={up:['فوق','M12 20V5M5 12l7-7 7 7',0,-1],down:['تحت','M12 4v15M5 12l7 7 7-7',0,1],right:['يمين','M4 12h15M12 5l7 7-7 7',1,0],left:['شمال','M20 12H5M12 5l-7 7 7 7',-1,0]};
+const HF=k=>['header','footer'].map(n=>`<div class="part hf" data-n="${n}" hidden><label class="cut"><input type="checkbox" id="${n[0]}${k}"><span>إضافة ${NAMES[n]}</span></label><select id="${n[0]}w${k}" aria-label="${NAMES[n]} يظهر على"><option value="all">كل الأوراق</option><option value="butlast">كل الأوراق ما عدا الأخيرة</option><option value="first">الورقة الأولى فقط</option><option value="last">الورقة الأخيرة فقط</option><option value="ends">الأولى والأخيرة</option></select></div>`).join('');
+const STAMP=k=>`<div class="part stamp"><label class="cut"><input type="checkbox" id="s${k}"><span>إضافة ختم</span></label><div class="tools" hidden>
+<p class="lock bad" hidden>الختم مقفول على الجهاز ده. افتح الأداة مرة واحدة من الرابط الخاص بتاع الختم.</p>
+<div class="tools live" hidden><label>الختم يظهر على<select id="p${k}"><option value="first">الورقة الأولى فقط</option><option value="last">الورقة الأخيرة فقط</option><option value="ends">الأولى والأخيرة</option><option value="all">كل الأوراق</option><option value="butlast">كل الأوراق ما عدا الأخيرة</option></select></label>
+<div class="stage"><canvas></canvas><img class="st" alt="الختم. حركه بالسحب أو بالأسهم" tabindex="0" draggable="false"></div>
+<div class="row"><span>الحجم</span><button class="b" type="button" data-z="-1" aria-label="تصغير الختم">−</button><input class="size" id="z${k}" type="range" min="6" max="80" step="1" dir="ltr" aria-label="حجم الختم"><button class="b" type="button" data-z="1" aria-label="تكبير الختم">+</button></div>
+<div class="row"><span>المكان</span>${Object.entries(ARROWS).map(([n,a])=>`<button class="b" type="button" data-m="${n}" aria-label="${a[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${a[1]}"/></svg></button>`).join('')}</div></div></div></div>`;
+const PROMO=k=>`<div class="part"><label class="cut"><input type="checkbox" id="a${k}" checked><span>إضافة صفحة الدعاية</span></label><div class="tools ptools"><ul class="promos"></ul><div class="row"><button class="b padd" type="button">إضافة صفحة دعاية تانية</button><button class="b pback" type="button">رجوع للأصلية</button></div></div></div>`;
+const EXTRAS=k=>`<details class="extras"><summary><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l10-5 10 5-10 5z"/><path d="M4 14l10 5 10-5M4 19l10 5 10-5"/></svg><span>إضافات العروض</span><small></small></summary><div class="in">${HF(k)}${STAMP(k)}${PROMO(k)}</div></details>`;
+function promoUI(card,k,say,use,rebuild){
+  const f=q=>card.querySelector(q),on=$('a'+k),input=$('promofile');
+  const ask=put=>{input.value='';input.onchange=async()=>{const x=input.files[0];if(!x)return;let p;try{p=await readPromo(x)}catch{say('ما قدرتش أقرا صفحة الدعاية. جرب PDF من غير كلمة سر، أو صورة.',true);return}await setPromos(put(p),say)};input.click()};
+  const list=()=>{
+    if(!card.isConnected){cards.delete(list);return}
+    f('.ptools').hidden=!use.promo;f('.pback').hidden=promos.length===1&&promos[0].own;
+    f('.promos').replaceChildren(...promos.map((p,i)=>{
+      const li=document.createElement('li'),t=document.createElement('span'),b=(x,fn)=>{const e=document.createElement('button');e.type='button';e.className='b';e.textContent=x;e.onclick=fn;return e};
+      t.textContent=p.own?'صفحة الدعاية الأصلية':p.name;li.append(t,b('تغيير',()=>ask(n=>promos.map((o,j)=>j===i?n:o))));
+      if(promos.length>1)li.append(b('شيلها',()=>setPromos(promos.filter((o,j)=>j!==i),say)));
+      return li;
+    }));
+  };
+  on.onchange=()=>{use.promo=on.checked;list();rebuild()};
+  f('.padd').onclick=()=>ask(n=>[...promos,n]);
+  f('.pback').onclick=()=>setPromos([{own:true}],say);
+  cards.add(list);list();
+}
+function stampUI(card,k,say,use){
+  const f=q=>card.querySelector(q),on=$('s'+k),sel=$('p'+k),size=$('z'+k),stage=f('.stage'),cv=f('.stage canvas'),im=f('.stage .st'),box=f('.pages');
+  let shown=null;
+  const hw=()=>cv.height/cv.width||1.294;
+  const paint=()=>{
+    if(!card.isConnected){cards.delete(paint);return}
+    on.checked=use.stamp;f('.tools').hidden=!use.stamp;f('.live').hidden=!stamp;f('.lock').hidden=!!stamp;
+    const pgs=[...box.children],live=use.stamp&&stamp&&pgs.length,pick=live?chosen(pgs.length):[];
+    if(live){
+      const src=pgs[pick[0]].querySelector('canvas');
+      if(shown!==src){shown=src;cv.width=src.width;cv.height=src.height;cv.getContext('2d').drawImage(src,0,0)}
+      fit(hw());put(im);sel.value=place.where;size.value=Math.round(place.w*100);
+    }
+    pgs.forEach((p,i)=>{let t=p.querySelector('.st');if(pick.includes(i)){if(!t){t=new Image;t.className='st';t.alt='';p.append(t)}put(t)}else t?.remove()});
+  };
+  cards.add(paint);
+  on.onchange=()=>{use.stamp=on.checked;paint()};
+  sel.onchange=()=>{place.where=sel.value;moved()};
+  size.oninput=()=>{place.w=size.value/100;moved()};
+  const go=(x,y)=>{place.x+=x*.01;place.y+=y*.01;moved()};
+  f('.live').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.z){place.w+=b.dataset.z*.01;moved()}else if(b.dataset.m)go(ARROWS[b.dataset.m][2],ARROWS[b.dataset.m][3])});
+  im.onkeydown=e=>{const a=ARROWS[e.key.replace('Arrow','').toLowerCase()];if(a){e.preventDefault();go(a[2],a[3])}};
+  let grab=null;
+  im.onpointerdown=e=>{e.preventDefault();im.focus({preventScroll:true});im.setPointerCapture(e.pointerId);const b=stage.getBoundingClientRect();grab={dx:place.x-(e.clientX-b.left)/b.width,dy:place.y-(e.clientY-b.top)/b.height}};
+  im.onpointermove=e=>{if(!grab)return;const b=stage.getBoundingClientRect();place.x=(e.clientX-b.left)/b.width+grab.dx;place.y=(e.clientY-b.top)/b.height+grab.dy;moved()};
+  im.onpointerup=im.onpointercancel=()=>{grab=null};
+  stampReady.then(paint);
+  return paint;
+}
+async function draw(buf,box){
+  const doc=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;
+  for(let i=1;i<=doc.numPages;i++){
+    const p=await doc.getPage(i),v=p.getViewport({scale:760/p.getViewport({scale:1}).width}),c=document.createElement('canvas');
+    c.width=v.width;c.height=v.height;c.setAttribute('role','img');c.setAttribute('aria-label','صفحة '+i);const g=document.createElement('div');g.className='pg';g.append(c);box.append(g);
+    await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
+  }
+  doc.destroy();
+}
+let id=0;
+async function add(file){
+  const k=++id,card=document.createElement('section');card.className='card';
+  card.innerHTML=`<p class="msg">جاري التجهيز…</p>`;$('list').prepend(card);
+  try{
+    await promoReady;const src=await file.arrayBuffer();
+    let doc;
+    try{doc=await pdfjsLib.getDocument({data:new Uint8Array(src.slice(0))}).promise}catch{throw Error('الملف ده مش PDF سليم أو عليه كلمة سر.')}
+    const old=await promoPages(doc),total=doc.numPages;
+    if(old.length===total)throw Error('دي ورقة الدعاية نفسها، مش محتاج ترفعها. اختار عرض السعر بس.');
+    const q=await readQuote(await doc.getPage(1)),own=[...Array(total).keys()].filter(i=>!old.includes(i));
+    const sign=own.length===2&&await signOnly(await doc.getPage(own[1]+1))?own[1]:-1;doc.destroy();
+    const date=fileDate(file.name)||q.date;
+    const use={header:false,footer:false,stamp:false,promo:true},bases={};
+    const base=cut=>bases[[cut,use.promo,promoTurn]]??=(async()=>{
+      const ads=use.promo?await promoBytes():[];
+      const pdf=await PDFLib.PDFDocument.load(src,{updateMetadata:false});
+      const gone=cut&&sign>-1?[...old,sign]:[...old];
+      for(const i of gone.sort((x,y)=>y-x))pdf.removePage(i);
+      for(const ad of ads){const extra=await PDFLib.PDFDocument.load(ad);for(const p of await pdf.copyPages(extra,extra.getPageIndices()))pdf.addPage(p)}
+      const bytes=await pdf.save();let info;
+      return{bytes,info:()=>info??=measure(bytes)};
+    })();
+    const build=async cut=>{
+      const b=await base(cut),pdf=await PDFLib.PDFDocument.load(b.bytes,{updateMetadata:false});
+      if((use.header&&kit.header)||(use.footer&&kit.footer))await dress(pdf,b.bytes,await b.info(),use);
+      return pdf;
+    };
+    card.innerHTML=`<label>اسم العميل<input id="n${k}" autocomplete="off"></label><label>التاريخ<input id="d${k}" dir="ltr" autocomplete="off"></label><label>رقم العرض<input id="q${k}" dir="ltr" autocomplete="off"></label><label class="cut" hidden><input type="checkbox" id="c${k}" checked><span>حذف ورقة الإمضاء (الصفحة 2)</span></label>${EXTRAS(k)}<p class="name" dir="rtl"></p><button class="save" type="button">حفظ الملف</button><p class="msg" role="status"></p><div class="pages" tabindex="0" aria-label="صفحات الملف"></div>`;
+    const n=$('n'+k),d=$('d'+k),o=$('q'+k),show=card.querySelector('.name'),btn=card.querySelector('.save'),msg=card.querySelector('.msg');
+    const say=(t,bad)=>{msg.textContent=t;msg.classList.toggle('bad',!!bad)};
+    const upd=()=>{const x=document.createElement('bdi');x.dir='ltr';x.textContent=tail(d.value,o.value);show.replaceChildren(clean('عرض سعر '+n.value)+' ',x);btn.disabled=!n.value.trim()};
+    n.value=q.name;d.value=date;o.value=q.no;n.oninput=d.oninput=o.oninput=upd;upd();
+    if(!q.name)say('ما لقيتش اسم العميل جوه الملف. اكتبه فوق.',true);
+    btn.onclick=async()=>{
+      btn.disabled=true;
+      try{
+        const filename=outName(n.value,d.value,o.value);
+        if(use.stamp&&!stamp){say('الختم مقفول على الجهاز ده. افتح الأداة من الرابط الخاص، أو شيل علامة «إضافة ختم».',true);return}
+        const out=await build(c.checked);if(use.stamp)await press(out);
+        out.setTitle(filename.slice(0,-4));
+        download(filename,new Blob([await out.save()],{type:'application/pdf'}));
+        say('الملف نزل على جهازك.');
+      }catch(e){
+        say('الحفظ ما نفعش. جرب تاني.',true);
+      }finally{upd()}
+    };
+    const box=card.querySelector('.pages'),c=$('c'+k);
+    const paint=stampUI(card,k,say,use);
+    let turn=0;
+    const rebuild=async()=>{
+      if(!card.isConnected){rebuilds.delete(rebuild);return}
+      const t=++turn;
+      for(const el of card.querySelectorAll('.hf')){const n=el.dataset.n;el.hidden=!kit[n];el.querySelector('input').checked=use[n];const w=el.querySelector('select');w.value=hf[n].where;w.hidden=!use[n]}
+      try{const pdf=await build(c.checked);if(t!==turn)return;const b=document.createDocumentFragment();await draw(await pdf.save(),b);if(t===turn){box.replaceChildren(b);paint()}}
+      catch{if(t===turn)say('المعاينة ما ظهرتش.',true)}
+    };
+    for(const el of card.querySelectorAll('.hf')){
+      const n=el.dataset.n,go=()=>{keep('hf',JSON.stringify(hf));for(const f of rebuilds)f()};
+      el.querySelector('input').onchange=e=>{use[n]=e.target.checked;rebuild()};
+      el.querySelector('select').onchange=e=>{hf[n].where=e.target.value;go()};
+    }
+    promoUI(card,k,say,use,()=>rebuild());
+    const tell=()=>{card.querySelector('.extras small').textContent=[['header','الهيدر'],['footer','الفوتر'],['stamp','الختم'],['promo','الدعاية']].filter(x=>use[x[0]]).map(x=>x[1]).join('، ')||'مفيش'};
+    card.querySelector('.extras').addEventListener('change',tell);tell();
+    c.parentElement.hidden=sign<0;
+    c.onchange=()=>{say('');rebuild()};
+    rebuilds.add(rebuild);await stampReady;rebuild();
+  }catch(e){
+    const p=document.createElement('p');p.className='msg bad';p.textContent=file.name+': '+(AR.test(e?.message)?e.message:'ما قدرتش أجهز الملف ده.');card.replaceChildren(p);
+  }
+}
+const take=async fs=>{for(const f of fs)await add(f)};
+$('files').onchange=e=>{const f=[...e.target.files];e.target.value='';take(f)};
+const drop=$('drop');
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');take([...e.dataTransfer.files])};
+}</script></body></html>
